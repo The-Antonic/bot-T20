@@ -26,7 +26,7 @@ Cada jogador terá um tópico próprio no fórum. Cada compra gera uma nota com 
 
 | Comando | O que faz |
 |---|---|
-| /importar_catalogo | Importa os itens gerais do arquivo inicial, sem duplicar nomes. |\n| /adicionar_item | Cadastra item, preço, descrição e estoque. |
+| /importar_catalogo | Importa os itens gerais do arquivo inicial, sem duplicar nomes. |\n| /definir_preco_item | Define o preço e ativa um item que foi importado sem preço fixo. |\n| /adicionar_item | Cadastra item, preço, descrição e estoque. |
 | /remover_item | Desativa um item sem apagar compras antigas. |
 | /ajustar_saldo | Adiciona ou retira dinheiro de um jogador. |
 | /estornar | Devolve uma compra uma única vez e registra o estorno. |
