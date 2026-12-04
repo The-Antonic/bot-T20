@@ -53,21 +53,21 @@ bot = LojaDeNimb(command_prefix="!", intents=discord.Intents.default())
 def build_store_embed(rows):
     embed = discord.Embed(
         title="✨ Loja de Nimb",
-        description="**O mercado de Arton está aberto!**\\nConsulte os produtos e preços abaixo. Para comprar, use /comprar.",
+        description="**O mercado de Arton está aberto!**\nConsulte os produtos e preços abaixo. Para comprar, use /comprar.",
         color=discord.Color.from_rgb(126, 82, 190),
     )
     if not rows:
-        embed.description += "\\n\\n_O catálogo ainda está vazio._"
+        embed.description += "\n\n_O catálogo ainda está vazio._"
     else:
         lines = []
         for item_id, name, price, description, stock in rows[:35]:
             stock_text = "Ilimitado" if stock == -1 else f"{stock} disponível(is)"
-            line = f"**#{item_id} · {name}** — {money(price)}\\n{(description or 'Sem descrição.')[:100]} · Estoque: {stock_text}"
+            line = f"**#{item_id} · {name}** — {money(price)}\n{(description or 'Sem descrição.')[:100]} · Estoque: {stock_text}"
             if sum(len(x) for x in lines) + len(line) > 3800:
                 lines.append("_Há mais itens. Use /itens para ver o catálogo completo._")
                 break
             lines.append(line)
-        embed.description += "\\n\\n" + "\\n\\n".join(lines)
+        embed.description += "\n\n" + "\n\n".join(lines)
     embed.set_footer(text="Loja de Nimb · Valores em Tibares (T$)")
     return embed
 
@@ -116,7 +116,7 @@ async def publish_purchase_receipt(interaction, result):
     if thread is None:
         created = await forum.create_thread(
             name=f"Compras · {interaction.user.display_name}"[:100],
-            content=f"🧾 **Histórico de compras de {interaction.user.mention}**\\nConta vinculada pelo ID Discord: {interaction.user.id}",
+            content=f"🧾 **Histórico de compras de {interaction.user.mention}**\nConta vinculada pelo ID Discord: {interaction.user.id}",
             reason="Registro automático da primeira compra do jogador",
         )
         thread = created.thread
