@@ -204,12 +204,13 @@ class PurchaseConfirmView(discord.ui.View):
 
     @discord.ui.button(label="Confirmar compra", style=discord.ButtonStyle.success, emoji="🛒")
     async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.defer()
         try:
             result = await database.purchase(self.user_id, self.item_id, self.quantity)
         except ValueError as exc:
             for child in self.children:
                 child.disabled = True
-            await interaction.response.edit_message(content=f"❌ Compra não realizada: {exc}", embed=None, view=None)
+            await interaction.edit_original_response(content=f"❌ Compra não realizada: {exc}", embed=None, view=None)
             return
 
         embed = discord.Embed(
@@ -231,7 +232,7 @@ class PurchaseConfirmView(discord.ui.View):
             embed.add_field(name="Registro da loja", value=f"Nota salva em {receipt_thread.mention}.", inline=False)
         for child in self.children:
             child.disabled = True
-        await interaction.response.edit_message(content=None, embed=embed, view=None)
+        await interaction.edit_original_response(content=None, embed=embed, view=None)
         if interaction.guild:
             await refresh_store_panel(interaction.guild)
 
