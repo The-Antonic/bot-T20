@@ -1,33 +1,47 @@
-# Loja de Nimb — Bot de Tormenta 20
+# Loja de Nimb — Bot de loja para Discord
 
-Bot de Discord para administrar uma loja de itens de Tormenta 20.
+Bot independente para administrar uma loja de itens de Tormenta 20 dentro do Discord. Não depende de integração com o Fichas de Nimb.
 
-## Funcionalidades planejadas
+## Comandos dos jogadores
 
-- Carteira individual de cada jogador.
-- Catálogo de itens baseado nos dados públicos do Fichas de Nimb.
-- Carrinho de compras com confirmação antes do pagamento.
-- Desconto automático do saldo somente após confirmar a compra.
-- Comprovante detalhado e histórico de compras.
-- Comandos administrativos para ajustar carteiras e tratar compras.
+| Comando | O que faz |
+|---|---|
+| `/carteira` | Mostra o saldo pessoal. |
+| `/itens` | Lista os itens disponíveis. |
+| `/item` | Consulta detalhes de um item pelo ID. |
+| `/comprar` | Compra um item e recebe um comprovante privado. |
+| `/extrato` | Mostra as movimentações da carteira. |
+| `/historico` | Mostra as compras recentes. |
 
-## Situação do projeto
+## Comandos de administração
 
-**Etapa 1 — Fundação:** configuração, banco SQLite e comandos básicos de carteira.
+| Comando | O que faz |
+|---|---|
+| `/adicionar_item` | Cadastra item, preço, descrição e estoque. |
+| `/remover_item` | Desativa um item do catálogo sem apagar compras antigas. |
+| `/ajustar_saldo` | Adiciona ou retira dinheiro de um jogador. |
+| `/estornar` | Devolve uma compra uma única vez e registra o estorno. |
 
-**Próximas etapas:** importar o catálogo, criar carrinho e checkout, gerar comprovantes, implementar histórico e finalizar os comandos administrativos.
+Os comandos administrativos exigem a permissão **Administrador** no servidor.
 
-## Fonte do catálogo
+## Regras importantes
 
-O projeto usa como referência o repositório público [YuriAlessandro/gerador-ficha-tormenta20](https://github.com/YuriAlessandro/gerador-ficha-tormenta20), publicado sob licença MIT. Os dados de equipamentos ficam no código público do frontend, incluindo arquivos como `src/data/systems/tormenta20/equipamentos.ts` e `equipamentos-gerais.ts`.
+- Valores são guardados em centavos para evitar erros de arredondamento.
+- A compra valida saldo e estoque e registra o pedido em uma transação única.
+- Estoque `-1` significa ilimitado.
+- O bot impede saldo negativo e estorno duplicado.
+- O comprovante informa o número do pedido, item, quantidade, total e saldo restante.
 
-O repositório informa que o backend e recursos premium ficam em repositórios privados. Portanto, este bot não depende de uma API privada: a integração será feita a partir dos dados públicos permitidos, preservando os créditos e a licença aplicável.
-
-## Como executar localmente
+## Configuração
 
 1. Instale Python 3.11 ou superior.
-2. Instale as dependências com `pip install -r requirements.txt`.
-3. Copie `.env.example` para `.env` e preencha o token do bot.
-4. Execute `python bot.py`.
+2. Instale as bibliotecas: `pip install -r requirements.txt`.
+3. Copie `.env.example` para um arquivo chamado `.env`.
+4. Coloque o token do bot na variável `DISCORD_TOKEN`.
+5. Execute: `python bot.py`.
 
-Nunca publique seu token do Discord. O arquivo `.env` não deve ser enviado ao GitHub.
+**Nunca coloque o token real no GitHub.** O arquivo `.env` já está protegido pelo `.gitignore`.
+
+## Próxima etapa
+
+Conectar o bot a um servidor de teste do Discord, validar os comandos e depois configurar hospedagem contínua. O GitHub guarda o código, mas não mantém o bot ligado 24 horas sozinho.
