@@ -29,6 +29,45 @@ async def initialize_database():
             id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL,
             item_id INTEGER, item_name TEXT NOT NULL, unit_price_cents INTEGER NOT NULL,
             quantity INTEGER NOT NULL, subtotal_cents INTEGER NOT NULL)""")
+        await db.execute("""CREATE TABLE IF NOT EXISTS guild_settings (
+            guild_id INTEGER PRIMARY KEY, store_channel_id INTEGER,
+            store_message_id INTEGER, purchase_forum_id INTEGER)""")
+        await db.execute("""CREATE TABLE IF NOT EXISTS purchase_threads (
+            guild_id INTEGER NOT NULL, user_id INTEGER NOT NULL, thread_id INTEGER NOT NULL,
+            PRIMARY KEY(guild_id,user_id))""")
+        await db.commit()
+
+
+async def set_guild_setting(guild_id, **values):
+    allowed = {"store_channel_id", "store_message_id", "purchase_forum_id"}
+    if not values or any(key not in allowed for key in values):
+        raise ValueError("Configuração inválida.")
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        await db.execute("INSERT OR IGNORE INTO guild_settings(guild_id) VALUES(?)", (guild_id,))
+        for key, value in values.items():
+            await db.execute(f"UPDATE guild_settings SET {key}=? WHERE guild_id=?", (value, guild_id))
+        await db.commit()
+
+
+async def get_guild_settings(guild_id):
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        async with db.execute("SELECT store_channel_id,store_message_id,purchase_forum_id FROM guild_settings WHERE guild_id=?", (guild_id,)) as cur:
+            row = await cur.fetchone()
+    return row or (None, None, None)
+
+
+async def get_purchase_thread(guild_id, user_id):
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        async with db.execute("SELECT thread_id FROM purchase_threads WHERE guild_id=? AND user_id=?", (guild_id, user_id)) as cur:
+            row = await cur.fetchone()
+    return int(row[0]) if row else None
+
+
+async def save_purchase_thread(guild_id, user_id, thread_id):
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        await db.execute("""INSERT INTO purchase_threads(guild_id,user_id,thread_id) VALUES(?,?,?)
+            ON CONFLICT(guild_id,user_id) DO UPDATE SET thread_id=excluded.thread_id""",
+            (guild_id, user_id, thread_id))
         await db.commit()
 
 
