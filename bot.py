@@ -426,6 +426,27 @@ async def importar_catalogo(interaction: discord.Interaction):
         await refresh_store_panel(interaction.guild)
 
 
+@bot.tree.command(name="definir_preco_item", description="Define o preço e ativa um item pendente (administradores).")
+@app_commands.checks.has_permissions(administrator=True)
+@app_commands.describe(item_id="ID do item no catálogo", preco="Novo preço em T$, exemplo 150 ou 25,50")
+async def definir_preco_item(interaction: discord.Interaction, item_id: app_commands.Range[int, 1, 2147483647], preco: str):
+    try:
+        price = parse_money(preco)
+        updated = await database.set_item_price(item_id, price)
+    except ValueError as exc:
+        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+        return
+    if not updated:
+        await interaction.response.send_message("Item não encontrado.", ephemeral=True)
+        return
+    await interaction.response.send_message(
+        f"✅ Preço atualizado para **{money(price)}** e item ativado.",
+        ephemeral=True,
+    )
+    if interaction.guild:
+        await refresh_store_panel(interaction.guild)
+
+
 if __name__ == "__main__":
     if not TOKEN or TOKEN == "COLOQUE_SEU_TOKEN_AQUI":
         raise RuntimeError("Token não configurado. Configure DISCORD_TOKEN no arquivo .env.")
