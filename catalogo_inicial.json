@@ -1,0 +1,1949 @@
+{
+  "source": "itens-gerais-tormenta20_compress.pdf — compilação não oficial, páginas 32–34",
+  "items": [
+    {
+      "name": "Água Benta",
+      "price_cents": 1000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Água Sacra",
+      "price_cents": 5000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Algemas",
+      "price_cents": 1500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Arpéu",
+      "price_cents": 1500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Aspersório",
+      "price_cents": 5000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bandoleira de Poções",
+      "price_cents": 2000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Barraca",
+      "price_cents": 1000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bolsa de Lona",
+      "price_cents": 200,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Caixa de Voz",
+      "price_cents": 5000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Corda",
+      "price_cents": 100,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Corda de Teia",
+      "price_cents": 10000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Dente de Wisphago",
+      "price_cents": 10000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Espelho",
+      "price_cents": 1000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Estrepes",
+      "price_cents": 500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gema de Força",
+      "price_cents": 30000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Lampião",
+      "price_cents": 700,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Mapa",
+      "price_cents": 3000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Mochila de Aventureiro",
+      "price_cents": 5000,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óleo",
+      "price_cents": 10,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Organizador de Pergaminhos",
+      "price_cents": 2500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pé de Cabra",
+      "price_cents": 200,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pederneira",
+      "price_cents": 100,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Saco de Dormir",
+      "price_cents": 100,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Símbolo Sagrado",
+      "price_cents": 500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sinete",
+      "price_cents": 500,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tocha",
+      "price_cents": 10,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Vara de Madeira",
+      "price_cents": 20,
+      "category": "Equipamento de aventura",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Alaúde Élfico",
+      "price_cents": 30000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Balança de Mercador",
+      "price_cents": 3000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Coleção de Livros",
+      "price_cents": 7500,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Equipamento de Viagem",
+      "price_cents": 1000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Estojo de Disfarces",
+      "price_cents": 5000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ferramentas de Ladrão",
+      "price_cents": 3000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Flauta Mística",
+      "price_cents": 15000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Instrumentos de <Ofício>",
+      "price_cents": 3000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Instrumento Musical",
+      "price_cents": 3500,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Lira Graciosa",
+      "price_cents": 9000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Luneta",
+      "price_cents": 10000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Maleta de Medicamentos",
+      "price_cents": 5000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pandeiro das Planícies",
+      "price_cents": 6000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tambor das Profundezas",
+      "price_cents": 8000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Violino Vibrante",
+      "price_cents": 1000,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Violoncelo Retumbante",
+      "price_cents": 1500,
+      "category": "Ferramentas",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Andrajos de Aldeão",
+      "price_cents": 100,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Anéis e Joias",
+      "price_cents": 50000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Avental",
+      "price_cents": 1000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bandana",
+      "price_cents": 500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Botas Reforçadas",
+      "price_cents": 2000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Botas de Feltro",
+      "price_cents": 3000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Camisa Bufante",
+      "price_cents": 2500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Capa Esvoaçante",
+      "price_cents": 2500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Capa Pesada",
+      "price_cents": 1500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Casaco Longo",
+      "price_cents": 2000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Chapéu Arcano",
+      "price_cents": 5000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Colar de Cristal",
+      "price_cents": 15000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Elmo Leve",
+      "price_cents": 1500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Elmo Pesado",
+      "price_cents": 20000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Enfeite de Elmo",
+      "price_cents": 1500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Esporas",
+      "price_cents": 1000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Farrapos de Ermitão",
+      "price_cents": 100,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Garra Feroz",
+      "price_cents": 6000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gorro de Ervas",
+      "price_cents": 7500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Grevas",
+      "price_cents": 1500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Luva de Pelica",
+      "price_cents": 500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Manopla",
+      "price_cents": 1000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Manto Camuflado",
+      "price_cents": 1200,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Manto do Mantor",
+      "price_cents": 45000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Manto Eclesiástico",
+      "price_cents": 2000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Manto Pesado",
+      "price_cents": 3000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Monóculo",
+      "price_cents": 5000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óculos",
+      "price_cents": 7500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óculos Escuros",
+      "price_cents": 10000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Robe Místico",
+      "price_cents": 5000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Rondel",
+      "price_cents": 15000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sapatos de Camurça",
+      "price_cents": 800,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tabardo",
+      "price_cents": 1000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Traje da Corte",
+      "price_cents": 10000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Traje de Viajante",
+      "price_cents": 1000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Traje Selako",
+      "price_cents": 9000,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Veste de Seda",
+      "price_cents": 2500,
+      "category": "Vestuário",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ampulheta Sar-Allan",
+      "price_cents": 150000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ankh Solar",
+      "price_cents": 45000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Astrolábio",
+      "price_cents": 45000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bolsa de Pó",
+      "price_cents": 30000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cajado Arcano",
+      "price_cents": 100000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Carrilhão Consagrado",
+      "price_cents": 10000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cetro Elemental",
+      "price_cents": 75000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Costela de Lich",
+      "price_cents": 30000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Dedo de Ente",
+      "price_cents": 20000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Espinho de Monstro",
+      "price_cents": 25000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Estola Sacerdotal",
+      "price_cents": 60000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Luva de Ferro",
+      "price_cents": 15000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Medalhão de Prata",
+      "price_cents": 75000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Orbe Cristalina",
+      "price_cents": 75000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ostensório Santificado",
+      "price_cents": 45000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tomo de Guerra",
+      "price_cents": 30000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tomo do Rancor",
+      "price_cents": 75000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Tomo Hermético",
+      "price_cents": 150000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Varinha Arcana",
+      "price_cents": 10000,
+      "category": "Esotéricos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ácido",
+      "price_cents": 1000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Água Congelante",
+      "price_cents": 1000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Antídoto",
+      "price_cents": 1500,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bálsamo Restaurador",
+      "price_cents": 1000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bomba",
+      "price_cents": 5000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bomba de Fumaça",
+      "price_cents": 1500,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cosmético",
+      "price_cents": 3000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Essência de Mana",
+      "price_cents": 5000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Éter Elemental",
+      "price_cents": 6000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Fogo Alquímico",
+      "price_cents": 1000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Incenso",
+      "price_cents": 5000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Isca Putrefata",
+      "price_cents": 6000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óleo de Baleia",
+      "price_cents": 3000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óleo de Besouro",
+      "price_cents": 5000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pó Azul",
+      "price_cents": 15000,
+      "category": "Alquímicos — Preparados",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Baga-de-Fogo",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Corrosivo Mineral",
+      "price_cents": 15000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Dente-de-Dragão",
+      "price_cents": 4500,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Essência Abissal",
+      "price_cents": 15000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Extrato de Noz",
+      "price_cents": 6000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gelo Extremo",
+      "price_cents": 15000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gengibre Amargo",
+      "price_cents": 6000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Líquen Lilás",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Musgo Púrpura",
+      "price_cents": 4500,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ossos de Monstro",
+      "price_cents": 4500,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pedaço de Língua",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pernas de Sapo",
+      "price_cents": 6000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pluma de Algodão",
+      "price_cents": 6000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pó de Cristal",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pó de Giz",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Raio Cristalizado",
+      "price_cents": 15000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ramo Verdejante",
+      "price_cents": 45000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Saco de Sal",
+      "price_cents": 4500,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Seixo de Âmbar",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Terra de Cemitério",
+      "price_cents": 3000,
+      "category": "Alquímicos — Catalisadores",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Arictina",
+      "price_cents": 3000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Beijo do Ocaso",
+      "price_cents": 100000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Beladona",
+      "price_cents": 150000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bruma Sonolenta",
+      "price_cents": 15000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cicuta",
+      "price_cents": 6000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Esporos de Cogumelo",
+      "price_cents": 7500,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Essência de Sombra",
+      "price_cents": 10000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Fogo Líquido",
+      "price_cents": 60000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gás de Trog",
+      "price_cents": 7500,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Névoa Tóxica",
+      "price_cents": 3000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Óleo de Arruda",
+      "price_cents": 6000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Peçonha Anciã",
+      "price_cents": 180000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Peçonha Comum",
+      "price_cents": 1500,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Peçonha Concentrada",
+      "price_cents": 9000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Peçonha Irritante",
+      "price_cents": 1000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Peçonha Potente",
+      "price_cents": 60000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pó de Lich",
+      "price_cents": 300000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Riso de Nimb",
+      "price_cents": 15000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Valeriana",
+      "price_cents": 5000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Veneno Batráquio",
+      "price_cents": 3000,
+      "category": "Alquímicos — Venenos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ácido Concentrado",
+      "price_cents": 9000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bálsamo de Drogadora",
+      "price_cents": 12000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bomba Sônica",
+      "price_cents": 30000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Elixir do Amor",
+      "price_cents": 12000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Elixir Quimérico",
+      "price_cents": 12000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Extrato de Oxxdon",
+      "price_cents": 60000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Fluido Congelante",
+      "price_cents": 6000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Frasco do Inferno",
+      "price_cents": 30000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Lágrima Pétrea",
+      "price_cents": 6000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Licor de Ervas",
+      "price_cents": 6000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Incenso Místico",
+      "price_cents": 15000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pó do Desaparecimento",
+      "price_cents": 12000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Soro Rochoso",
+      "price_cents": 15000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Soro Rubro",
+      "price_cents": 9000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Substrato de Mana",
+      "price_cents": 15000,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Algravia",
+      "price_cents": 300,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Banquete de Canceronte",
+      "price_cents": 3600,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Batata Valkariana",
+      "price_cents": 300,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Coc-Au-Triz",
+      "price_cents": 5400,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cozido de Serpe",
+      "price_cents": 1200,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gorad Quente",
+      "price_cents": 1800,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Gorlogg Ensopado",
+      "price_cents": 600,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Macarrão de Yuvalin",
+      "price_cents": 600,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Omelete Monstruosa",
+      "price_cents": 300,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Prato do Aventureiro",
+      "price_cents": 100,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Ração de Viagem",
+      "price_cents": 50,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Refeição Comum",
+      "price_cents": 30,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sashimi de Kraken",
+      "price_cents": 6000,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sopa de Peixe",
+      "price_cents": 100,
+      "category": "Alimentação",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Balão Goblin",
+      "price_cents": 20000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Carroça",
+      "price_cents": 15000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Carruagem",
+      "price_cents": 50000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Canoa",
+      "price_cents": 7000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Jangada",
+      "price_cents": 100000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Barcaça",
+      "price_cents": 300000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Veleiro",
+      "price_cents": 1000000,
+      "category": "Veículos",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Alquimista de Batalha",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Aprendiz de Guilda",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Aprendiz de Mago",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Arauto",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Arqueiro",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bando de Aldeões",
+      "price_cents": 9000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Batedor",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bibliotecário Místico",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Carregador de Tochas",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Conselheiro",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Guarda-Costas",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Herbalista",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Homem de Armas",
+      "price_cents": 3000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Irregulares",
+      "price_cents": 9000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Lansquenetes",
+      "price_cents": 30000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Matador",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sombra",
+      "price_cents": 15000,
+      "category": "Serviços — Mercenários",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Alforjes",
+      "price_cents": 3000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Barda",
+      "price_cents": 50000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Bulette",
+      "price_cents": 50000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cão de Caça",
+      "price_cents": 15000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Capivara",
+      "price_cents": 6000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cavalo",
+      "price_cents": 7500,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Cavalo de Guerra",
+      "price_cents": 40000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Corcel do Deserto",
+      "price_cents": 15000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Dromedário",
+      "price_cents": 7500,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Elefante",
+      "price_cents": 150000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Estábulo",
+      "price_cents": 100,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Falcão",
+      "price_cents": 50000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Hiena",
+      "price_cents": 22000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Leão",
+      "price_cents": 80000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Mula",
+      "price_cents": 6000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pônei",
+      "price_cents": 500,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Pônei de Guerra",
+      "price_cents": 3000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Rinoceronte",
+      "price_cents": 60000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Sela",
+      "price_cents": 2000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Trobo",
+      "price_cents": 6000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Urso Negro",
+      "price_cents": 30000,
+      "category": "Animais",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Banquete",
+      "price_cents": 1500,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Hospedagem Ruim",
+      "price_cents": 10,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Hospedagem Comum",
+      "price_cents": 50,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Hospedagem Confortável",
+      "price_cents": 400,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Hospedagem Luxuosa",
+      "price_cents": 2000,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Rodada de Bebidas",
+      "price_cents": 800,
+      "category": "Serviços — Hospedagem",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Curandeiro",
+      "price_cents": 500,
+      "category": "Outros Serviços",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Magia de 1º Círculo",
+      "price_cents": 1000,
+      "category": "Outros Serviços",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Magia de 2º Círculo",
+      "price_cents": 9000,
+      "category": "Outros Serviços",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Magia de 3º Círculo",
+      "price_cents": 36000,
+      "category": "Outros Serviços",
+      "note": "",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Condução Terrestre (por km)",
+      "price_cents": 50,
+      "category": "Outros Serviços",
+      "note": "Preço por quilômetro.",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Condução Marítima (por km)",
+      "price_cents": 10,
+      "category": "Outros Serviços",
+      "note": "Preço por quilômetro.",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Condução Aérea (por km)",
+      "price_cents": 1000,
+      "category": "Outros Serviços",
+      "note": "Preço por quilômetro.",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Mensageiro (por km)",
+      "price_cents": 50,
+      "category": "Outros Serviços",
+      "note": "Preço por quilômetro.",
+      "active": true,
+      "stock": -1
+    },
+    {
+      "name": "Catalisador Concentrado",
+      "price_cents": 0,
+      "category": "Alquímicos — Alquimia Mística",
+      "note": "Preço indicado no PDF como '3 x T$'; item importado desativado até o administrador definir um preço fixo.",
+      "active": false,
+      "stock": -1
+    }
+  ]
+}
