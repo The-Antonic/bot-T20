@@ -1,4 +1,6 @@
 import aiosqlite
+import json
+from pathlib import Path
 
 DATABASE_PATH = "loja_nimb.sqlite3"
 
@@ -208,3 +210,28 @@ async def refund(order_id, admin_id):
                 await db.execute("UPDATE items SET stock=stock+? WHERE id=? AND stock>=0", (qty,item_id))
         await db.commit()
     return int(user_id),int(total)
+
+
+async def import_catalog_seed():
+    """Importa o catálogo inicial sem duplicar itens já cadastrados."""
+    seed_path = Path(__file__).with_name("catalogo_inicial.json")
+    data = json.loads(seed_path.read_text(encoding="utf-8"))
+    added = 0
+    skipped = 0
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        for item in data["items"]:
+            description = f"Categoria: {item['category']}. Fonte: compilação não oficial (PDF enviado)."
+            if item.get("note"):
+                description += f" {item['note']}"
+            cur = await db.execute(
+                """INSERT OR IGNORE INTO items(name,price_cents,description,stock,active)
+                   VALUES(?,?,?,?,?)""",
+                (item["name"], int(item["price_cents"]), description,
+                 int(item.get("stock", -1)), 1 if item.get("active", True) else 0),
+            )
+            if cur.rowcount:
+                added += 1
+            else:
+                skipped += 1
+        await db.commit()
+    return added, skipped
