@@ -1,6 +1,5 @@
-"""Ponto de entrada do bot Loja de Nimb."""
-
 import os
+from decimal import Decimal, InvalidOperation
 
 import discord
 from discord import app_commands
@@ -13,78 +12,202 @@ load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
 
 
-def format_tibares(amount_cents: int) -> str:
-    whole, cents = divmod(amount_cents, 100)
-    formatted_whole = f"{whole:,}".replace(",", ".")
-    return f"{formatted_whole},{cents:02d} T$"
+def money(cents: int) -> str:
+    whole, rest = divmod(abs(cents), 100)
+    formatted = f"{whole:,}".replace(",", ".")
+    return f"{'-' if cents < 0 else ''}{formatted},{rest:02d} T$"
+
+
+def parse_money(value: str) -> int:
+    cleaned = value.strip().lower().replace("t$", "").replace(" ", "")
+    if "," in cleaned and "." in cleaned:
+        if cleaned.rfind(",") > cleaned.rfind("."):
+            cleaned = cleaned.replace(".", "").replace(",", ".")
+        else:
+            cleaned = cleaned.replace(",", "")
+    else:
+        cleaned = cleaned.replace(",", ".")
+    try:
+        amount = Decimal(cleaned)
+    except InvalidOperation as exc:
+        raise ValueError("Valor inválido. Exemplo: 150 ou 25,50.") from exc
+    if not amount.is_finite() or amount < 0 or amount != amount.quantize(Decimal("0.01")):
+        raise ValueError("Use um valor positivo com até duas casas decimais.")
+    return int(amount * 100)
+
+
+async def item_autocomplete(interaction: discord.Interaction, current: str):
+    rows = await database.search_items(current)
+    return [app_commands.Choice(name=f"{r[1]} — {money(r[2])}", value=r[0]) for r in rows[:25]]
 
 
 class LojaDeNimb(commands.Bot):
-    async def setup_hook(self) -> None:
+    async def setup_hook(self):
         await database.initialize_database()
         await self.tree.sync()
 
 
-bot = LojaDeNimb(
-    command_prefix="!",
-    intents=discord.Intents.default(),
-)
+bot = LojaDeNimb(command_prefix="!", intents=discord.Intents.default())
 
 
 @bot.event
-async def on_ready() -> None:
+async def on_ready():
     print(f"Loja de Nimb conectada como {bot.user}.")
 
 
-@bot.tree.command(name="carteira", description="Mostra o saldo da sua carteira.")
-async def carteira(interaction: discord.Interaction) -> None:
+@bot.tree.command(name="carteira", description="Mostra seu saldo atual.")
+async def carteira(interaction: discord.Interaction):
     balance = await database.get_balance(interaction.user.id)
-    await interaction.response.send_message(
-        f"💰 **Carteira de {interaction.user.display_name}**\n"
-        f"Saldo disponível: **{format_tibares(balance)}**",
-        ephemeral=True,
-    )
+    await interaction.response.send_message(f"💰 **Sua carteira**\\nSaldo disponível: **{money(balance)}**", ephemeral=True)
 
 
-@bot.tree.command(
-    name="definir_saldo",
-    description="Define o saldo de um jogador (somente administradores).",
-)
+@bot.tree.command(name="itens", description="Mostra os itens disponíveis na loja.")
+@app_commands.describe(pagina="Página do catálogo")
+async def itens(interaction: discord.Interaction, pagina: app_commands.Range[int, 1, 100] = 1):
+    rows = await database.list_items(10, (pagina - 1) * 10)
+    if not rows:
+        await interaction.response.send_message("Não há itens nesta página.", ephemeral=True)
+        return
+    embed = discord.Embed(title="🏪 Loja de Nimb — Catálogo", color=discord.Color.gold())
+    for item_id, name, price, description, stock in rows:
+        stock_label = "Ilimitado" if stock == -1 else str(stock)
+        embed.add_field(name=f"#{item_id} · {name} — {money(price)}",
+                        value=f"{(description or 'Sem descrição.')[:180]}\\nEstoque: {stock_label}", inline=False)
+    embed.set_footer(text=f"Página {pagina} · Use /comprar para adquirir.")
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+@bot.tree.command(name="item", description="Consulta um item pelo ID.")
+async def item(interaction: discord.Interaction, item_id: app_commands.Range[int, 1, 2147483647]):
+    row = await database.get_item(item_id)
+    if not row:
+        await interaction.response.send_message("Item não encontrado.", ephemeral=True)
+        return
+    _, name, price, description, stock = row
+    embed = discord.Embed(title=name, description=description or "Sem descrição.", color=discord.Color.gold())
+    embed.add_field(name="Preço", value=money(price))
+    embed.add_field(name="Estoque", value="Ilimitado" if stock == -1 else str(stock))
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+@bot.tree.command(name="comprar", description="Compra um item usando o saldo da carteira.")
+@app_commands.autocomplete(item_id=item_autocomplete)
+@app_commands.describe(item_id="Pesquise e selecione o item", quantidade="Quantidade (máximo 99)")
+async def comprar(interaction: discord.Interaction, item_id: int,
+                  quantidade: app_commands.Range[int, 1, 99] = 1):
+    try:
+        result = await database.purchase(interaction.user.id, item_id, quantidade)
+    except ValueError as exc:
+        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+        return
+    embed = discord.Embed(title=f"🧾 Comprovante da compra #{result['order_id']}", color=discord.Color.green())
+    embed.add_field(name="Item", value=result["name"], inline=True)
+    embed.add_field(name="Quantidade", value=str(result["quantity"]), inline=True)
+    embed.add_field(name="Preço unitário", value=money(result["unit_price"]), inline=True)
+    embed.add_field(name="Total pago", value=f"**{money(result['total'])}**", inline=True)
+    embed.add_field(name="Saldo restante", value=money(result["balance"]), inline=True)
+    embed.set_footer(text="Loja de Nimb · Compra registrada no seu histórico.")
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+@bot.tree.command(name="extrato", description="Mostra suas últimas movimentações.")
+async def extrato(interaction: discord.Interaction):
+    rows = await database.statement(interaction.user.id)
+    if not rows:
+        await interaction.response.send_message("Sua carteira ainda não tem movimentações.", ephemeral=True)
+        return
+    embed = discord.Embed(title="📜 Extrato da carteira", color=discord.Color.blurple())
+    lines = []
+    for amount, kind, description, created in rows:
+        sign = "+" if amount > 0 else ""
+        lines.append(f"**{sign}{money(amount)}** · {description}\\n_{created}_")
+    embed.description = "\\n".join(lines)[:4000]
+    embed.set_footer(text="Movimentações mais recentes primeiro.")
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+@bot.tree.command(name="historico", description="Mostra suas compras recentes.")
+async def historico(interaction: discord.Interaction):
+    rows = await database.history(interaction.user.id)
+    if not rows:
+        await interaction.response.send_message("Você ainda não fez compras.", ephemeral=True)
+        return
+    embed = discord.Embed(title="🛍️ Histórico de compras", color=discord.Color.blurple())
+    for order_id, total, status, created in rows:
+        label = "Pago" if status == "paid" else "Estornado"
+        embed.add_field(name=f"Compra #{order_id} · {money(total)}",
+                        value=f"Status: {label} · {created}", inline=False)
+    await interaction.response.send_message(embed=embed, ephemeral=True)
+
+
+@bot.tree.command(name="adicionar_item", description="Cadastra um item (administradores).")
 @app_commands.checks.has_permissions(administrator=True)
-@app_commands.describe(
-    jogador="Pessoa que receberá o saldo",
-    tibares="Quantidade inteira de T$",
-    centavos="Centavos adicionais (0 a 99)",
-)
-async def definir_saldo(
-    interaction: discord.Interaction,
-    jogador: discord.Member,
-    tibares: app_commands.Range[int, 0, 100000000],
-    centavos: app_commands.Range[int, 0, 99] = 0,
-) -> None:
-    total_cents = tibares * 100 + centavos
-    await database.set_balance(
-        jogador.id,
-        total_cents,
-        f"Saldo definido por {interaction.user} ({interaction.user.id})",
-    )
-    await interaction.response.send_message(
-        f"✅ Carteira de {jogador.mention} atualizada para "
-        f"**{format_tibares(total_cents)}**.",
-        ephemeral=True,
-    )
+@app_commands.describe(nome="Nome", preco="Preço em T$, exemplo 150 ou 25,50",
+                       descricao="Descrição do item", estoque="Quantidade; -1 significa ilimitado")
+async def adicionar_item(interaction: discord.Interaction, nome: str, preco: str,
+                         descricao: str = "", estoque: int = -1):
+    if len(nome) > 100 or len(descricao) > 500 or not -1 <= estoque <= 100000:
+        await interaction.response.send_message("Nome, descrição ou estoque fora do limite.", ephemeral=True)
+        return
+    try:
+        price = parse_money(preco)
+        item_id = await database.add_item(nome, price, descricao, estoque)
+    except ValueError as exc:
+        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+        return
+    except Exception:
+        await interaction.response.send_message("Não foi possível cadastrar. Verifique se já existe item com esse nome.", ephemeral=True)
+        return
+    await interaction.response.send_message(f"✅ {nome} cadastrado como item número {item_id} por {money(price)}.", ephemeral=True)
 
 
-@definir_saldo.error
-async def definir_saldo_error(
-    interaction: discord.Interaction,
-    error: app_commands.AppCommandError,
-) -> None:
+@bot.tree.command(name="remover_item", description="Remove um item do catálogo (administradores).")
+@app_commands.checks.has_permissions(administrator=True)
+async def remover_item(interaction: discord.Interaction, item_id: app_commands.Range[int, 1, 2147483647]):
+    removed = await database.deactivate_item(item_id)
+    await interaction.response.send_message("✅ Item removido do catálogo." if removed else "Item não encontrado ou já removido.", ephemeral=True)
+
+
+@bot.tree.command(name="ajustar_saldo", description="Adiciona ou retira dinheiro (administradores).")
+@app_commands.checks.has_permissions(administrator=True)
+@app_commands.choices(operacao=[
+    app_commands.Choice(name="Adicionar", value="adicionar"),
+    app_commands.Choice(name="Retirar", value="retirar"),
+])
+@app_commands.describe(jogador="Jogador", operacao="Tipo de ajuste", valor="Valor em T$, exemplo 100 ou 25,50")
+async def ajustar_saldo(interaction: discord.Interaction, jogador: discord.Member,
+                        operacao: app_commands.Choice[str], valor: str):
+    try:
+        cents = parse_money(valor)
+        if cents == 0:
+            raise ValueError("O valor precisa ser maior que zero.")
+        if operacao.value == "retirar":
+            cents = -cents
+        balance = await database.adjust_balance(jogador.id, cents,
+                    f"Ajuste por {interaction.user} ({interaction.user.id})")
+    except ValueError as exc:
+        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+        return
+    await interaction.response.send_message(f"✅ Carteira de {jogador.mention} atualizada. Saldo: **{money(balance)}**.", ephemeral=True)
+
+
+@bot.tree.command(name="estornar", description="Devolve o valor de uma compra (administradores).")
+@app_commands.checks.has_permissions(administrator=True)
+async def estornar(interaction: discord.Interaction, compra_id: app_commands.Range[int, 1, 2147483647]):
+    try:
+        user_id, total = await database.refund(compra_id, interaction.user.id)
+    except ValueError as exc:
+        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+        return
+    await interaction.response.send_message(f"✅ Compra #{compra_id} estornada. {money(total)} devolvidos à carteira de <@{user_id}>.", ephemeral=True)
+
+
+@bot.tree.error
+async def on_app_command_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
     if isinstance(error, app_commands.MissingPermissions):
-        message = "⛔ Apenas administradores podem usar esse comando."
+        message = "⛔ Esse comando é exclusivo para administradores."
     else:
-        message = "Não consegui atualizar a carteira. Confira os valores e tente novamente."
-
+        message = "Ocorreu um erro ao executar o comando. Tente novamente."
     if interaction.response.is_done():
         await interaction.followup.send(message, ephemeral=True)
     else:
@@ -93,7 +216,5 @@ async def definir_saldo_error(
 
 if __name__ == "__main__":
     if not TOKEN or TOKEN == "COLOQUE_SEU_TOKEN_AQUI":
-        raise RuntimeError(
-            "Token não configurado. Copie .env.example para .env e preencha DISCORD_TOKEN."
-        )
+        raise RuntimeError("Token não configurado. Configure DISCORD_TOKEN no arquivo .env.")
     bot.run(TOKEN)
