@@ -408,12 +408,6 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
         await interaction.response.send_message(message, ephemeral=True)
 
 
-if __name__ == "__main__":
-    if not TOKEN or TOKEN == "COLOQUE_SEU_TOKEN_AQUI":
-        raise RuntimeError("Token não configurado. Configure DISCORD_TOKEN no arquivo .env.")
-    bot.run(TOKEN)
-
-
 @bot.tree.command(name="importar_catalogo", description="Importa os itens gerais do catálogo inicial (administradores).")
 @app_commands.checks.has_permissions(administrator=True)
 async def importar_catalogo(interaction: discord.Interaction):
@@ -430,3 +424,9 @@ async def importar_catalogo(interaction: discord.Interaction):
     )
     if interaction.guild:
         await refresh_store_panel(interaction.guild)
+
+
+if __name__ == "__main__":
+    if not TOKEN or TOKEN == "COLOQUE_SEU_TOKEN_AQUI":
+        raise RuntimeError("Token não configurado. Configure DISCORD_TOKEN no arquivo .env.")
+    bot.run(TOKEN)
