@@ -6,10 +6,10 @@ Bot independente para administrar uma loja de itens de Tormenta 20 dentro do Dis
 
 | Comando | O que faz |
 |---|---|
-| `/carteira` | Mostra o saldo pessoal. |
+| `/carteira` e `/saldo` | Mostram o saldo pessoal. |
 | `/itens` | Lista os itens disponíveis. |
 | `/item` | Consulta detalhes de um item pelo ID. |
-| `/comprar` | Compra um item e recebe um comprovante privado. |
+| `/comprar` | Monta a compra; o dinheiro só é descontado após clicar em Confirmar. Em seguida, recebe um comprovante privado. |
 | `/extrato` | Mostra as movimentações da carteira. |
 | `/historico` | Mostra as compras recentes. |
 
