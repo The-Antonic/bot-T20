@@ -50,6 +50,96 @@ class LojaDeNimb(commands.Bot):
 bot = LojaDeNimb(command_prefix="!", intents=discord.Intents.default())
 
 
+def build_store_embed(rows):
+    embed = discord.Embed(
+        title="✨ Loja de Nimb",
+        description="**O mercado de Arton está aberto!**\\nConsulte os produtos e preços abaixo. Para comprar, use /comprar.",
+        color=discord.Color.from_rgb(126, 82, 190),
+    )
+    if not rows:
+        embed.description += "\\n\\n_O catálogo ainda está vazio._"
+    else:
+        lines = []
+        for item_id, name, price, description, stock in rows[:35]:
+            stock_text = "Ilimitado" if stock == -1 else f"{stock} disponível(is)"
+            line = f"**#{item_id} · {name}** — {money(price)}\\n{(description or 'Sem descrição.')[:100]} · Estoque: {stock_text}"
+            if sum(len(x) for x in lines) + len(line) > 3800:
+                lines.append("_Há mais itens. Use /itens para ver o catálogo completo._")
+                break
+            lines.append(line)
+        embed.description += "\\n\\n" + "\\n\\n".join(lines)
+    embed.set_footer(text="Loja de Nimb · Valores em Tibares (T$)")
+    return embed
+
+
+async def refresh_store_panel(guild):
+    channel_id, message_id, _ = await database.get_guild_settings(guild.id)
+    if not channel_id or not message_id:
+        return
+    channel = guild.get_channel(channel_id)
+    if channel is None:
+        try:
+            channel = await bot.fetch_channel(channel_id)
+        except discord.HTTPException:
+            return
+    try:
+        message = await channel.fetch_message(message_id)
+        await message.edit(embed=build_store_embed(await database.list_items(100, 0)))
+    except discord.HTTPException:
+        return
+
+
+async def publish_purchase_receipt(interaction, result):
+    if interaction.guild is None:
+        return None
+    _, _, forum_id = await database.get_guild_settings(interaction.guild.id)
+    if not forum_id:
+        return None
+    forum = interaction.guild.get_channel(forum_id)
+    if forum is None:
+        try:
+            forum = await bot.fetch_channel(forum_id)
+        except discord.HTTPException:
+            return None
+    if not isinstance(forum, discord.ForumChannel):
+        return None
+
+    thread_id = await database.get_purchase_thread(interaction.guild.id, interaction.user.id)
+    thread = interaction.guild.get_thread(thread_id) if thread_id else None
+    if thread is None and thread_id:
+        try:
+            fetched = await bot.fetch_channel(thread_id)
+            if isinstance(fetched, discord.Thread):
+                thread = fetched
+        except discord.HTTPException:
+            thread = None
+    if thread is None:
+        created = await forum.create_thread(
+            name=f"Compras · {interaction.user.display_name}"[:100],
+            content=f"🧾 **Histórico de compras de {interaction.user.mention}**\\nConta vinculada pelo ID Discord: {interaction.user.id}",
+            reason="Registro automático da primeira compra do jogador",
+        )
+        thread = created.thread
+        await database.save_purchase_thread(interaction.guild.id, interaction.user.id, thread.id)
+    elif thread.archived:
+        try:
+            await thread.edit(archived=False)
+        except discord.HTTPException:
+            return None
+
+    invoice = discord.Embed(title=f"🧾 Nota de compra #{result['order_id']}",
+        color=discord.Color.green(), timestamp=discord.utils.utcnow())
+    invoice.add_field(name="Comprador", value=f"{interaction.user.mention} · ID {interaction.user.id}", inline=False)
+    invoice.add_field(name="Produto", value=result["name"], inline=True)
+    invoice.add_field(name="Quantidade", value=str(result["quantity"]), inline=True)
+    invoice.add_field(name="Preço unitário", value=money(result["unit_price"]), inline=True)
+    invoice.add_field(name="Total pago", value=f"**{money(result['total'])}**", inline=True)
+    invoice.add_field(name="Saldo restante", value=money(result["balance"]), inline=True)
+    invoice.set_footer(text="Loja de Nimb · Registro automático")
+    await thread.send(embed=invoice)
+    return thread
+
+
 @bot.event
 async def on_ready():
     print(f"Loja de Nimb conectada como {bot.user}.")
@@ -132,9 +222,18 @@ class PurchaseConfirmView(discord.ui.View):
         embed.add_field(name="Total pago", value=f"**{money(result['total'])}**", inline=True)
         embed.add_field(name="Saldo restante", value=money(result["balance"]), inline=True)
         embed.set_footer(text="Loja de Nimb · Compra registrada no seu histórico.")
+        receipt_thread = None
+        try:
+            receipt_thread = await publish_purchase_receipt(interaction, result)
+        except discord.HTTPException:
+            receipt_thread = None
+        if receipt_thread:
+            embed.add_field(name="Registro da loja", value=f"Nota salva em {receipt_thread.mention}.", inline=False)
         for child in self.children:
             child.disabled = True
         await interaction.response.edit_message(content=None, embed=embed, view=None)
+        if interaction.guild:
+            await refresh_store_panel(interaction.guild)
 
     @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary, emoji="✖️")
     async def cancel(self, interaction: discord.Interaction, button: discord.ui.Button):
@@ -212,6 +311,24 @@ async def historico(interaction: discord.Interaction):
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
+@bot.tree.command(name="configurar_loja", description="Publica o painel de produtos neste canal.")
+@app_commands.checks.has_permissions(administrator=True)
+async def configurar_loja(interaction: discord.Interaction, canal: discord.TextChannel):
+    message = await canal.send(embed=build_store_embed(await database.list_items(100, 0)))
+    await database.set_guild_setting(interaction.guild_id, store_channel_id=canal.id, store_message_id=message.id)
+    await interaction.response.send_message(f"✅ Painel da loja publicado em {canal.mention}.", ephemeral=True)
+
+
+@bot.tree.command(name="configurar_compras", description="Define o canal de fórum das notas de compra.")
+@app_commands.checks.has_permissions(administrator=True)
+async def configurar_compras(interaction: discord.Interaction, canal: discord.ForumChannel):
+    await database.set_guild_setting(interaction.guild_id, purchase_forum_id=canal.id)
+    await interaction.response.send_message(
+        f"✅ Fórum configurado: {canal.mention}. Cada comprador terá um tópico próprio com suas notas.",
+        ephemeral=True,
+    )
+
+
 @bot.tree.command(name="adicionar_item", description="Cadastra um item (administradores).")
 @app_commands.checks.has_permissions(administrator=True)
 @app_commands.describe(nome="Nome", preco="Preço em T$, exemplo 150 ou 25,50",
@@ -231,6 +348,8 @@ async def adicionar_item(interaction: discord.Interaction, nome: str, preco: str
         await interaction.response.send_message("Não foi possível cadastrar. Verifique se já existe item com esse nome.", ephemeral=True)
         return
     await interaction.response.send_message(f"✅ {nome} cadastrado como item número {item_id} por {money(price)}.", ephemeral=True)
+    if interaction.guild:
+        await refresh_store_panel(interaction.guild)
 
 
 @bot.tree.command(name="remover_item", description="Remove um item do catálogo (administradores).")
@@ -238,6 +357,8 @@ async def adicionar_item(interaction: discord.Interaction, nome: str, preco: str
 async def remover_item(interaction: discord.Interaction, item_id: app_commands.Range[int, 1, 2147483647]):
     removed = await database.deactivate_item(item_id)
     await interaction.response.send_message("✅ Item removido do catálogo." if removed else "Item não encontrado ou já removido.", ephemeral=True)
+    if removed and interaction.guild:
+        await refresh_store_panel(interaction.guild)
 
 
 @bot.tree.command(name="ajustar_saldo", description="Adiciona ou retira dinheiro (administradores).")
