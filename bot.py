@@ -412,3 +412,21 @@ if __name__ == "__main__":
     if not TOKEN or TOKEN == "COLOQUE_SEU_TOKEN_AQUI":
         raise RuntimeError("Token não configurado. Configure DISCORD_TOKEN no arquivo .env.")
     bot.run(TOKEN)
+
+
+@bot.tree.command(name="importar_catalogo", description="Importa os itens gerais do catálogo inicial (administradores).")
+@app_commands.checks.has_permissions(administrator=True)
+async def importar_catalogo(interaction: discord.Interaction):
+    await interaction.response.defer(ephemeral=True)
+    try:
+        added, skipped = await database.import_catalog_seed()
+    except (OSError, ValueError, KeyError) as exc:
+        await interaction.followup.send(f"❌ Não foi possível importar o catálogo: {exc}", ephemeral=True)
+        return
+    await interaction.followup.send(
+        f"✅ Importação concluída! **{added}** itens novos adicionados; **{skipped}** já existiam e foram ignorados. "
+        "O item com preço variável foi mantido desativado para evitar cobrança incorreta.",
+        ephemeral=True,
+    )
+    if interaction.guild:
+        await refresh_store_panel(interaction.guild)
