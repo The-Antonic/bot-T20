@@ -5,7 +5,7 @@ Bot de Discord para administrar uma loja de itens de Tormenta 20.
 ## Funcionalidades planejadas
 
 - Carteira individual de cada jogador.
-- Catálogo de itens sincronizado com uma fonte permitida do Fichas de Nimb.
+- Catálogo de itens baseado nos dados públicos do Fichas de Nimb.
 - Carrinho de compras com confirmação antes do pagamento.
 - Desconto automático do saldo somente após confirmar a compra.
 - Comprovante detalhado e histórico de compras.
@@ -13,9 +13,15 @@ Bot de Discord para administrar uma loja de itens de Tormenta 20.
 
 ## Situação do projeto
 
-**Etapa 1 — Fundação:** estrutura inicial, configuração, banco SQLite e comandos básicos de carteira.
+**Etapa 1 — Fundação:** configuração, banco SQLite e comandos básicos de carteira.
 
-**Etapas seguintes:** integração do catálogo, carrinho, checkout, comprovantes, administração e hospedagem contínua.
+**Próximas etapas:** importar o catálogo, criar carrinho e checkout, gerar comprovantes, implementar histórico e finalizar os comandos administrativos.
+
+## Fonte do catálogo
+
+O projeto usa como referência o repositório público [YuriAlessandro/gerador-ficha-tormenta20](https://github.com/YuriAlessandro/gerador-ficha-tormenta20), publicado sob licença MIT. Os dados de equipamentos ficam no código público do frontend, incluindo arquivos como `src/data/systems/tormenta20/equipamentos.ts` e `equipamentos-gerais.ts`.
+
+O repositório informa que o backend e recursos premium ficam em repositórios privados. Portanto, este bot não depende de uma API privada: a integração será feita a partir dos dados públicos permitidos, preservando os créditos e a licença aplicável.
 
 ## Como executar localmente
 
@@ -25,7 +31,3 @@ Bot de Discord para administrar uma loja de itens de Tormenta 20.
 4. Execute `python bot.py`.
 
 Nunca publique seu token do Discord. O arquivo `.env` não deve ser enviado ao GitHub.
-
-## Observação sobre o catálogo
-
-A integração com o Fichas de Nimb será implementada após confirmar uma fonte de dados pública e compatível com seus termos de uso. Até lá, o bot não presume a existência de uma API oficial.
