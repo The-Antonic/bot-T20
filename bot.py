@@ -58,7 +58,7 @@ async def on_ready():
 @bot.tree.command(name="carteira", description="Mostra seu saldo atual.")
 async def carteira(interaction: discord.Interaction):
     balance = await database.get_balance(interaction.user.id)
-    await interaction.response.send_message(f"💰 **Sua carteira**\\nSaldo disponível: **{money(balance)}**", ephemeral=True)
+    await interaction.response.send_message(f"💰 **Sua carteira**\nSaldo disponível: **{money(balance)}**", ephemeral=True)
 
 
 @bot.tree.command(name="itens", description="Mostra os itens disponíveis na loja.")
@@ -72,7 +72,7 @@ async def itens(interaction: discord.Interaction, pagina: app_commands.Range[int
     for item_id, name, price, description, stock in rows:
         stock_label = "Ilimitado" if stock == -1 else str(stock)
         embed.add_field(name=f"#{item_id} · {name} — {money(price)}",
-                        value=f"{(description or 'Sem descrição.')[:180]}\\nEstoque: {stock_label}", inline=False)
+                        value=f"{(description or 'Sem descrição.')[:180]}\nEstoque: {stock_label}", inline=False)
     embed.set_footer(text=f"Página {pagina} · Use /comprar para adquirir.")
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
@@ -120,8 +120,8 @@ async def extrato(interaction: discord.Interaction):
     lines = []
     for amount, kind, description, created in rows:
         sign = "+" if amount > 0 else ""
-        lines.append(f"**{sign}{money(amount)}** · {description}\\n_{created}_")
-    embed.description = "\\n".join(lines)[:4000]
+        lines.append(f"**{sign}{money(amount)}** · {description}\n_{created}_")
+    embed.description = "\n".join(lines)[:4000]
     embed.set_footer(text="Movimentações mais recentes primeiro.")
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
