@@ -90,24 +90,87 @@ async def item(interaction: discord.Interaction, item_id: app_commands.Range[int
     await interaction.response.send_message(embed=embed, ephemeral=True)
 
 
-@bot.tree.command(name="comprar", description="Compra um item usando o saldo da carteira.")
+class PurchaseConfirmView(discord.ui.View):
+    def __init__(self, user_id: int, item_id: int, quantity: int):
+        super().__init__(timeout=60)
+        self.user_id = user_id
+        self.item_id = item_id
+        self.quantity = quantity
+
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        if interaction.user.id != self.user_id:
+            await interaction.response.send_message("Esse carrinho pertence a outra pessoa.", ephemeral=True)
+            return False
+        return True
+
+    @discord.ui.button(label="Confirmar compra", style=discord.ButtonStyle.success, emoji="🛒")
+    async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+        try:
+            result = await database.purchase(self.user_id, self.item_id, self.quantity)
+        except ValueError as exc:
+            for child in self.children:
+                child.disabled = True
+            await interaction.response.edit_message(content=f"❌ Compra não realizada: {exc}", embed=None, view=None)
+            return
+
+        embed = discord.Embed(
+            title=f"🧾 Comprovante da compra #{result['order_id']}",
+            color=discord.Color.green(),
+        )
+        embed.add_field(name="Item", value=result["name"], inline=True)
+        embed.add_field(name="Quantidade", value=str(result["quantity"]), inline=True)
+        embed.add_field(name="Preço unitário", value=money(result["unit_price"]), inline=True)
+        embed.add_field(name="Total pago", value=f"**{money(result['total'])}**", inline=True)
+        embed.add_field(name="Saldo restante", value=money(result["balance"]), inline=True)
+        embed.set_footer(text="Loja de Nimb · Compra registrada no seu histórico.")
+        for child in self.children:
+            child.disabled = True
+        await interaction.response.edit_message(content=None, embed=embed, view=None)
+
+    @discord.ui.button(label="Cancelar", style=discord.ButtonStyle.secondary, emoji="✖️")
+    async def cancel(self, interaction: discord.Interaction, button: discord.ui.Button):
+        for child in self.children:
+            child.disabled = True
+        await interaction.response.edit_message(content="Compra cancelada. Nenhum valor foi descontado.", embed=None, view=None)
+
+
+@bot.tree.command(name="comprar", description="Monta e confirma a compra de um item.")
 @app_commands.autocomplete(item_id=item_autocomplete)
 @app_commands.describe(item_id="Pesquise e selecione o item", quantidade="Quantidade (máximo 99)")
-async def comprar(interaction: discord.Interaction, item_id: int,
-                  quantidade: app_commands.Range[int, 1, 99] = 1):
-    try:
-        result = await database.purchase(interaction.user.id, item_id, quantidade)
-    except ValueError as exc:
-        await interaction.response.send_message(f"❌ {exc}", ephemeral=True)
+async def comprar(
+    interaction: discord.Interaction,
+    item_id: int,
+    quantidade: app_commands.Range[int, 1, 99] = 1,
+):
+    row = await database.get_item(item_id)
+    if not row:
+        await interaction.response.send_message("Item não encontrado ou indisponível.", ephemeral=True)
         return
-    embed = discord.Embed(title=f"🧾 Comprovante da compra #{result['order_id']}", color=discord.Color.green())
-    embed.add_field(name="Item", value=result["name"], inline=True)
-    embed.add_field(name="Quantidade", value=str(result["quantity"]), inline=True)
-    embed.add_field(name="Preço unitário", value=money(result["unit_price"]), inline=True)
-    embed.add_field(name="Total pago", value=f"**{money(result['total'])}**", inline=True)
-    embed.add_field(name="Saldo restante", value=money(result["balance"]), inline=True)
-    embed.set_footer(text="Loja de Nimb · Compra registrada no seu histórico.")
-    await interaction.response.send_message(embed=embed, ephemeral=True)
+    _, name, price, description, stock = row
+    total = price * quantidade
+    balance = await database.get_balance(interaction.user.id)
+    if stock != -1 and stock < quantidade:
+        await interaction.response.send_message(f"Estoque insuficiente. Disponível: {stock}.", ephemeral=True)
+        return
+    if balance < total:
+        await interaction.response.send_message(
+            f"Saldo insuficiente. A compra custa {money(total)} e sua carteira tem {money(balance)}.",
+            ephemeral=True,
+        )
+        return
+
+    embed = discord.Embed(title="🛒 Confirme sua compra", color=discord.Color.gold())
+    embed.add_field(name="Item", value=name, inline=True)
+    embed.add_field(name="Quantidade", value=str(quantidade), inline=True)
+    embed.add_field(name="Preço unitário", value=money(price), inline=True)
+    embed.add_field(name="Total", value=f"**{money(total)}**", inline=True)
+    embed.add_field(name="Saldo após a compra", value=money(balance - total), inline=True)
+    embed.set_footer(text="O dinheiro só será descontado quando você clicar em Confirmar compra.")
+    await interaction.response.send_message(
+        embed=embed,
+        view=PurchaseConfirmView(interaction.user.id, item_id, quantidade),
+        ephemeral=True,
+    )
 
 
 @bot.tree.command(name="extrato", description="Mostra suas últimas movimentações.")
