@@ -26,16 +26,18 @@ Cada jogador terá um tópico próprio no fórum. Cada compra gera uma nota com 
 
 | Comando | O que faz |
 |---|---|
-| /adicionar_item | Cadastra item, preço, descrição e estoque. |
+| /importar_catalogo | Importa os itens gerais do arquivo inicial, sem duplicar nomes. |\n| /adicionar_item | Cadastra item, preço, descrição e estoque. |
 | /remover_item | Desativa um item sem apagar compras antigas. |
 | /ajustar_saldo | Adiciona ou retira dinheiro de um jogador. |
 | /estornar | Devolve uma compra uma única vez e registra o estorno. |
 
 Os comandos administrativos exigem a permissão Administrador.
 
-## Catálogo de Tormenta 20
+## Catálogo inicial
 
-O sistema aceita armas, armaduras, escudos, equipamentos, consumíveis, serviços e itens mágicos, com preço e estoque configuráveis. O banco começa vazio: os itens precisam ser cadastrados ou importados de uma lista que o administrador tenha direito de utilizar. O bot não presume preços oficiais nem inclui uma cópia integral do conteúdo dos livros.
+O arquivo `catalogo_inicial.json` reúne 243 itens gerais transcritos das tabelas das páginas 32–34 do PDF enviado pelo administrador. A fonte é uma compilação não oficial, não um catálogo oficial ou completo de Tormenta 20. O arquivo guarda somente nomes, preços, categorias e observações de preço — não reproduz descrições ou regras dos livros.
+
+Depois de iniciar o bot, um administrador pode executar `/importar_catalogo`. A importação é segura para repetir: itens com nomes já cadastrados são ignorados, sem sobrescrever preços ou estoques existentes. O item “Catalisador Concentrado” aparece desativado porque o PDF informa o preço como “3 x T$”, sem valor fixo. Serviços por quilômetro são identificados no nome do item.
 
 ## Regras e configuração técnica
 
