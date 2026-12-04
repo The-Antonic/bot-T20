@@ -61,6 +61,15 @@ async def carteira(interaction: discord.Interaction):
     await interaction.response.send_message(f"💰 **Sua carteira**\nSaldo disponível: **{money(balance)}**", ephemeral=True)
 
 
+@bot.tree.command(name="saldo", description="Consulta seu saldo em T$." )
+async def saldo(interaction: discord.Interaction):
+    balance = await database.get_balance(interaction.user.id)
+    await interaction.response.send_message(
+        f"💰 Seu saldo atual é **{money(balance)}**.",
+        ephemeral=True,
+    )
+
+
 @bot.tree.command(name="itens", description="Mostra os itens disponíveis na loja.")
 @app_commands.describe(pagina="Página do catálogo")
 async def itens(interaction: discord.Interaction, pagina: app_commands.Range[int, 1, 100] = 1):
