@@ -235,3 +235,15 @@ async def import_catalog_seed():
                 skipped += 1
         await db.commit()
     return added, skipped
+
+
+async def set_item_price(item_id, price_cents):
+    if price_cents < 0:
+        raise ValueError("O preço não pode ser negativo.")
+    async with aiosqlite.connect(DATABASE_PATH) as db:
+        cur = await db.execute(
+            "UPDATE items SET price_cents=?, active=1 WHERE id=?",
+            (price_cents, item_id),
+        )
+        await db.commit()
+        return cur.rowcount > 0
